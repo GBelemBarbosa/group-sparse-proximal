@@ -114,15 +114,15 @@ Finally, we also present a numerical example using a proximal gradient method to
 \subsection{Formal problem formulation}
 \label{sec:problem}
 
-Fix a partition \(\{G_i\}_{i=1}^m\) of \(\{1,2,\ldots,n\}\) into \(m\) groups of sizes \(n_1,\ldots,n_m\).
+Fix a partition \(\{G_i\}_{i=1}^m\) of \(\{1, 2, \ldots, n\}\) into \(m\) groups of sizes \(n_1, \ldots, n_m\).
 Without loss of generality, we may assume that
 \begin{align*}
-  G_1 & = \left\{1,2, \ldots, n_1\right\},                                                  \\
+  G_1 & = \left\{1, 2, \ldots, n_1\right\},                                                 \\
   G_2 & = \left\{n_1 + 1, n_1 + 2, \ldots, n_1 + n_2\right\}, \ldots,                       \\
   G_m & = \left\{n_1 + \ldots + n_{m-1} + 1, n_1 + \ldots + n_{m-1} + 2, \ldots, n\right\}.
 \end{align*}
-For \(\x \in \R^n\) and \(T \subset \{1,\ldots,n\}\), write \(\x_T\) for the subvector of \(\x\) indexed by \(T\).
-The map \(g: \R^n \to \{0,1\}^m\)
+For \(\x \in \R^n\) and \(T \subset \{1, \ldots, n\}\), write \(\x_T\) for the subvector of \(\x\) indexed by \(T\).
+The map \(g: \R^n \to \{0, 1\}^m\)
 indicates nonzero groups, that is,
 \[
   g(\x)_i \coloneqq
@@ -133,7 +133,7 @@ indicates nonzero groups, that is,
 \]
 Whenever \(g(\x)_i = 1\), the group \(G_i\) is called \emph{active} for \(\x\).
 Otherwise, it is \emph{inactive}.
-For \(l,s \in \N_0\) with \(0 \leq l \leq s \leq m\),
+For \(l, s \in \N_0\) with \(0 \leq l \leq s \leq m\),
 \[
   C_{l,s} \coloneqq \left\{\x \in \R^n:l \leq \|g(\x)\|_0 \leq s\right\}
 \]
@@ -324,7 +324,7 @@ In particular, the proximal mapping may be empty, as shown in the example below.
 
 \begin{example}[empty proximal mapping]
   \label{ex:counter}
-  Let \(m = 1\), with scalar group \(D_1 = (0,+\infty)\), and take \(l = s = 1\).
+  Let \(m = 1\), with scalar group \(D_1 = (0, +\infty)\), and take \(l = s = 1\).
   At \(\z = (0)\), the point \((t)\) with \(t > 0\) lies in \(B \cap C_{l,s}\) and the objective of \eqref{prox} equals
   \[
     \lambda + \frac12 t^2.
@@ -353,7 +353,7 @@ A point of \(\Delta_{n_i}\) may still put an arbitrarily small weight on some as
 We may want to avoid this by defining a minimum weight that an asset in an active group should carry if it is selected at all.
 For instance, for minimum weight \(t\), we may define
 \[
-  D_i^{t} = \Delta_{n_i} \setminus \bigcup_{j=1}^{n_i}\bigl\{\z \in \R^{n_i}:\z_j \in (0,t)\bigr\} = \bigl\{\z \in \Delta_{n_i}:\z_j \notin (0,t),\text{ for all }j\bigr\}.
+  D_i^{t} = \Delta_{n_i} \setminus \bigcup_{j=1}^{n_i}\bigl\{\z \in \R^{n_i}:\z_j \in (0, t)\bigr\} = \bigl\{\z \in \Delta_{n_i}:\z_j \notin (0, t), \text{ for all }j\bigr\}.
 \]
 Note that \(D_i^{t}\) is still closed.
 The origin remains again available by switching the whole group off through \(B\).
@@ -362,15 +362,15 @@ The origin remains again available by switching the whole group off through \(B\
 \label{sec:notation}
 
 We first define a few auxiliary objects and notation, following closely~\cite{beck2018}.
-Given \(\V \in \R^m\) and \(i = 1,2,\ldots,m\), \(\V_{[i]}\) denotes the \(i\)-th largest entry of \(\V\), so that \(\V_{[1]} \geq \V_{[2]} \geq \hdots \geq \V_{[m]}\).
+Given \(\V \in \R^m\) and \(i = 1, 2, \ldots, m\), \(\V_{[i]}\) denotes the \(i\)-th largest entry of \(\V\), so that \(\V_{[1]} \geq \V_{[2]} \geq \hdots \geq \V_{[m]}\).
 The family
 \begin{equation}\label{defS}
-  \mathcal{S}_i(\V) \coloneqq \{S \cup T \mid S \coloneqq \{j \mid \V_j > \V_{[i]}\},\ T \subset \{j \mid \V_j = \V_{[i]}\},\ | S \cup T | = i\}\quad \forall i = 1,2,\ldots,m
+  \mathcal{S}_i(\V) \coloneqq \{S \cup T \mid S \coloneqq \{j \mid \V_j > \V_{[i]}\},\ T \subset \{j \mid \V_j = \V_{[i]}\},\ | S \cup T | = i\}\quad \forall i = 1, 2, \ldots, m
 \end{equation}
 collects every index set of cardinality \(i\) associated with the largest
 entries of \(\V\).
 The set \(\mathcal{S}_i(\V)\) need not be a singleton, since \(\V\) may have ties.
-For instance, if \(\V = (0\ 0\ 1)^T\), then \(\mathcal{S}_2(\V) = \{\{1,3\},\{2,3\}\}\), where \(S = \{j \mid \V_j > \V_{[2]}\} = \{3\}\) and the admissible subsets of \(\{j \mid \V_j = \V_{[2]}\}\) are \(T = \{1\}\) and \(T = \{2\}\).
+For instance, if \(\V = (0\ 0\ 1)^T\), then \(\mathcal{S}_2(\V) = \{\{1, 3\}, \{2, 3\}\}\), where \(S = \{j \mid \V_j > \V_{[2]}\} = \{3\}\) and the admissible subsets of \(\{j \mid \V_j = \V_{[2]}\}\) are \(T = \{1\}\) and \(T = \{2\}\).
 
 Given \(\x \in \R^n\), the orthogonal projection onto a set \(C \subset \R^n\) is
 \[
@@ -378,7 +378,7 @@ Given \(\x \in \R^n\), the orthogonal projection onto a set \(C \subset \R^n\) i
 \]
 and the distance to \(D_i\) is
 \[
-  d_{D_i}\left(\x_{G_i}\right) \coloneqq \inf _{\z \in D_i}\left\|\x_{G_i} - \z\right\|_2\quad \forall i = 1,2, \ldots, m .
+  d_{D_i}\left(\x_{G_i}\right) \coloneqq \inf _{\z \in D_i}\left\|\x_{G_i} - \z\right\|_2\quad \forall i = 1, 2, \ldots, m .
 \]
 If \(D_i\) is closed, which is always the case when \(l > 0\), the infimum is
 attained.
@@ -388,25 +388,25 @@ The gain map
 \(\omega: \R^n \to \R^m\),
 \begin{equation}
   \label{omega}
-  \omega(\x)_i \coloneqq \left\|\x_{G_i}\right\|_2^2 - d_{D_i}^2\left(\x_{G_i}\right)\quad \forall i = 1,2, \ldots, m,
+  \omega(\x)_i \coloneqq \left\|\x_{G_i}\right\|_2^2 - d_{D_i}^2\left(\x_{G_i}\right)\quad \forall i = 1, 2, \ldots, m,
 \end{equation}
 governs which groups are activated by \(\prox_h\).
 
 The support of a vector (its set of active-group indices) is
 \[
-  I_1(\x) \coloneqq \left\{i \in \{1,2, \ldots, m\} \mid g(\x)_i = 1\right\}.
+  I_1(\x) \coloneqq \left\{i \in \{1, 2, \ldots, m\} \mid g(\x)_i = 1\right\}.
 \]
 Since \(\vz \notin D_i\), a nearest point of a block in \(D_i\), when it
 exists, is never the origin.
 If \(l > 0\), it always exists, so every group can be activated.
 Level sets of the gain are written
 \[
-  I_{a}^{\stackrel{?}{=}}(\x) \coloneqq \left\{i \in \{1,2,\ldots,m\} \mid \omega(\x)_i\stackrel{?}{=}a\right\},
+  I_{a}^{\stackrel{?}{=}}(\x) \coloneqq \left\{i \in \{1, 2, \ldots, m\} \mid \omega(\x)_i\stackrel{?}{=}a\right\},
 \]
 where \(\stackrel{?}{=}\) stands for an arbitrary relation, and \(a \in \R\) may
 also be written as \([i]\) to mean \(\omega(\x)_{[i]}\).
 
-For an index set \(T \subset \{1,2,\ldots,n\}\), the matrix \(\mathbf{U}_T\) consists of the columns of \(\mathbf{I}_n\) indexed by \(T\), and we write
+For an index set \(T \subset \{1, 2, \ldots, n\}\), the matrix \(\mathbf{U}_T\) consists of the columns of \(\mathbf{I}_n\) indexed by \(T\), and we write
 \[
   \mathcal{A}(T) \coloneqq \bigcup_{i\in T} G_i
 \]
@@ -418,7 +418,7 @@ and
 The following identity is \cite[Lemma~3.1]{beck2018}.
 
 \begin{lemma}\label{lem:toomega}
-  Let \(\x \in \R^n\) and \(T, S \subset \{1,2, \ldots, m\}\).
+  Let \(\x \in \R^n\) and \(T, S \subset \{1, 2, \ldots, m\}\).
   Then, for all
   \(\z, \y \in \R^n\) satisfying
   \[
@@ -599,7 +599,7 @@ The argument follows \cite[Theorem~3.2]{beck2018} closely: the same comparison o
   Pick \(\tilde{\imath}\) in that set and \(\tilde{T} \subset I_1(\y) \setminus \{\tilde{\imath}\}\) containing \(I_{2\lambda}^>(\x)\) with \(|\tilde{T}| = l - 1\).
   Then \(\tilde{T} \in \mathcal{S}_{l-1}(\omega(\x))\) and \(\tilde{\imath} \in I^=_{[l]}(\x) \setminus \tilde{T}\).
   The residual \(I_1(\y) \setminus (\tilde{T} \cup \{\tilde{\imath}\})\) lies in \(I_{2\lambda}^=(\x) \setminus (\tilde{T} \cup \{\tilde{\imath}\})\) and has cardinality \(|I_1(\y)| - l \leq s - l\).
-  Hence there exists \(\tilde{U} \subset I_{2\lambda}^=(\x) \setminus (\tilde{T} \cup \{\tilde{\imath}\})\) with \(I_1(\y) \setminus (\tilde{T} \cup \{\tilde{\imath}\}) \subset \tilde{U}\) and \(|\tilde{U}| = \min\bigl\{\bigl|I_{2\lambda}^=(\x) \setminus (\tilde{T} \cup \{\tilde{\imath}\})\bigr|,s - l\bigr\}\).
+  Hence there exists \(\tilde{U} \subset I_{2\lambda}^=(\x) \setminus (\tilde{T} \cup \{\tilde{\imath}\})\) with \(I_1(\y) \setminus (\tilde{T} \cup \{\tilde{\imath}\}) \subset \tilde{U}\) and \(|\tilde{U}| = \min\bigl\{\bigl|I_{2\lambda}^=(\x) \setminus (\tilde{T} \cup \{\tilde{\imath}\})\bigr|, s - l\bigr\}\).
   Therefore \(\tilde{T} \cup \{\tilde{\imath}\} \subset I_1(\y) \subset \tilde{T} \cup \{\tilde{\imath}\} \cup \tilde{U}\).
   As already observed, \(\y_{G_i} \in P_{D_i}\left(\x_{G_i}\right)\) \(\forall i \in I_1(\y)\), so (a) also holds for \(\y\).
 
@@ -800,7 +800,7 @@ It selects \(\mathcal{S}_{s}(\omega(\x))\) or \(\mathcal{S}_l(\omega(\x))\) and 
 The regularizer \eqref{h} charges every active group the same penalty.
 The proximal mapping extends to penalties that depend on the group.
 For
-\(\lambda_1,\ldots,\lambda_m \geq 0\), set
+\(\lambda_1, \ldots, \lambda_m \geq 0\), set
 \begin{equation}
   \label{hlambda}
   h_{\lambda}(\x) \coloneqq \sum_{i=1}^m \lambda_i\, g(\x)_i + \chi_{B\cap C_{l,s}}(\x).
@@ -810,7 +810,7 @@ Define the
 shifted gain \(\rho(\x) \in \R^m\) by
 \begin{equation}
   \label{rho}
-  \rho_i(\x) \coloneqq \omega(\x)_i - 2\lambda_i, \qquad i = 1,\ldots,m.
+  \rho_i(\x) \coloneqq \omega(\x)_i - 2\lambda_i, \qquad i = 1, \ldots, m.
 \end{equation}
 Its order statistics, and the sets \(\mathcal{S}_k(\rho(\x))\) built from them, are those of \Cref{sec:notation} applied to the vector \(\rho(\x)\).
 
@@ -856,9 +856,9 @@ A group with a large geometric gain and a large penalty can have a smaller shift
 
 \begin{example}
   \label{ex:unequal}
-  Take two groups, \(l = 0\), \(s = 1\), \(\omega(\x) = (5,4)\) and \((\lambda_1,\lambda_2) = (1,0.1)\).
+  Take two groups, \(l = 0\), \(s = 1\), \(\omega(\x) = (5, 4)\) and \((\lambda_1, \lambda_2) = (1, 0.1)\).
   Both geometric gains exceed twice the penalty of their own group, since \(5 > 2\) and \(4 > 0.2\), and the larger entry of \(\omega(\x)\) is the first group.
-  The shifted gains are \(\rho(\x) = (3,3.8)\), so a proximal point activates the second group instead.
+  The shifted gains are \(\rho(\x) = (3, 3.8)\), so a proximal point activates the second group instead.
 \end{example}
 
 \Cref{alg:proxh} is unchanged in the projection it returns.
@@ -870,7 +870,7 @@ It changes in the vector it sorts and the threshold it reads: the order statisti
   \Input{\(\x \in \R^n\),\ \(l \leq s \leq m\) and \(\lambda_i \geq 0\)}\\
   \Output{\(\U \in \prox_{h_{\lambda}}(\x)\)}
   \begin{algorithmic}[1]
-    \State compute \(\rho_i(\x) \gets \omega(\x)_i - 2\lambda_i\) for \(i = 1,\ldots,m\)
+    \State compute \(\rho_i(\x) \gets \omega(\x)_i - 2\lambda_i\) for \(i = 1, \ldots, m\)
     \State compute \(S \in \mathcal{S}_{s}(\rho(\x))\) (arbitrarily chosen)
     \If{\(\rho(\x)_{[l]} > 0\)}
     \State \(T \gets \{i \in S \mid \rho_i(\x) > 0\}\)
@@ -937,9 +937,9 @@ The mean \(\boldsymbol{\mu}\) and the covariance \(\mathbf{C}\) in \eqref{eq:mv}
 In the sector model each \(D_i\) is the simplex of sector \(i\) or the coordinatewise cutted version \(D_i^t\) when \(t > 0\) (\cref{sec:emptyfix}), and \(B = \prod_i(D_i \cup \{\vz\})\).
 An active sector sums to one on its own names and an inactive sector is the origin.
 The upper bound is \(s = 11\) for all cases.
-The runs use \(t \in \{0,0.05\}\) and, for \(\lambda > 0\), \(l \in \{1,3,5\}\).
+The runs use \(t \in \{0, 0.05\}\) and, for \(\lambda > 0\), \(l \in \{1, 3, 5\}\).
 The case \(\lambda = 0\) is solved once for each \(t\) with \(l = 0\), as it usually results in solutions that don't hit the lower bound anyway.
-The Markowitz model is the long-only simplex \(\{\x \ge \vz:\mathbf{1}^\top\x = 1\}\) with \(\|\x\|_0 \le k\) for \(k \in \{1,5,10,20,40,80,492\}\).
+The Markowitz model is the long-only simplex \(\{\x \ge \vz:\mathbf{1}^\top\x = 1\}\) with \(\|\x\|_0 \le k\) for \(k \in \{1, 5, 10, 20, 40, 80, 492\}\).
 On that simplex an \(\ell_1\) penalty is constant, so the cap is the sparsity control \cite{brodie2009}.
 
 The coefficient \(\gamma\) in \eqref{eq:mv} is the positive number that equates the risk term and the return term on a reference portfolio feasible for that model.
@@ -949,8 +949,8 @@ Note that the second is about eleven times the first, as rescaling the \(11\) si
 The tables give the held-out return, but the training value of \eqref{eq:mv} is not presented, since the two references used do not put that value on the same scale.
 
 The sector penalty is a fraction of \(\sigma = \frac12\|P(\x_{\mathrm{eq}}) - \x_{\mathrm{eq}}\|_2^2 \approx 0.131\), where \(\x_{\mathrm{eq}}\) is the equal-weight vector of all names and \(P\) is the projection onto the product of the uncut simplices.
-The positive penalties are \(\lambda \in \{0.01,0.02,0.05,0.1\}\sigma\).
-For every \((t,l)\) the two largest \(\lambda\) returned the same portfolio, and those pairs are one row.
+The positive penalties are \(\lambda \in \{0.01, 0.02, 0.05, 0.1\}\sigma\).
+For every \((t, l)\) the two largest \(\lambda\) returned the same portfolio, and those pairs are one row.
 
 Both models are solved by a nonmonotone GLL spectral proximal-gradient iteration in the spirit of \cite{kanzow2022}, starting from the equal-weight book.
 For the capped simplex the step is the Euclidean projection onto \(\{\x \ge \vz:\mathbf{1}^\top\x = 1,\ \|\x\|_0 \le k\}\), starting from equal weights on the \(k\) names of largest training mean.
@@ -967,7 +967,7 @@ The remaining columns are the number of active sectors, the number of names with
   \setlength{\belowcaptionskip}{10pt}
   \caption{Sector model, \(t = 0\), \(\gamma = 1.35\).
     Each active sector sums to one.
-    The rows \(\lambda/\sigma \in \{0.05,0.1\}\) coincide.
+    The rows \(\lambda/\sigma \in \{0.05, 0.1\}\) coincide.
   }
   \label{tab:sector-t0}
   \small
