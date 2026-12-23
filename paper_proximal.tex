@@ -345,7 +345,7 @@ The origin remains again available by switching the whole group off through \(B\
   The problem is NP-hard~\cite{natarajan1995} and is typically tackled using convex approximation, as in LASSO~\cite{tibshirani1996}.
   Proximal gradient approaches appear in~\cite{blumensath2008,beck2018} and direct mixed-integer optimization formulations can be found in~\cite{bertsimas2016}.
   A novelty in the model above is the presence of the lower cardinality constraint, which may introduce a priori information into the model, alleviating the need for fine-tuning the penalty parameter $\lambda$.
-  Technically, to make this model fit~\eqref{P0}, it is necessary to add a prohibited open interval containing \( 0 \) on the active variables whenever \( l > 0 \).
+  Technically, to make this model fit~\eqref{P0} when \( l > 0 \), it is necessary to exclude an open interval containing \( 0 \) from  the possible values for active variables.
   See the discussion in~\Cref{sec:emptyfix}.
 
   %   The formulation was motivated by infrared spectroscopy on the IMBUI Abeamline (SIRIUS/LNLS), where a sparse spectrogram is recovered from measurements.
@@ -354,6 +354,8 @@ The origin remains again available by switching the whole group off through \(B\
 
 \section{Notation}
 \label{sec:notation}
+
+
 
 We first present a few auxiliary objects.
 Given \(\V \in \R^m\) and \(i=1,2,\ldots,m\), \(\V_{[i]}\) denotes the \(i\)-th largest entry of \(\V\), so that \(\V_{[1]}\geq \V_{[2]}\geq\hdots\geq\V_{[m]}\).
