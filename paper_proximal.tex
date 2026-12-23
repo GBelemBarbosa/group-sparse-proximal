@@ -78,7 +78,7 @@
   We study composite minimization of a smooth objective plus a group-\(\ell_0\) regularizer, subject to both an upper and a \emph{lower} bound on the number of active groups.
   The lower bound models diversification and coverage constraints that the classical cardinality-constrained formulation cannot express.
   The main result is a complete characterization of the proximal mapping of the resulting discontinuous regularizer, extending Theorem~3.2 of \citeauthor{beck2018} (\citeyear{beck2018}).
-  Each group constraint is required to exclude the origin, otherwise the proximal mapping may be empty even when every group set is closed.
+  If the lower bound is nonzero, each group constraint is required to exclude the origin, otherwise the proximal mapping may be empty even when every group set is closed.
   Under that restriction the mapping is nonempty, and we give an explicit description of every proximal point together with an algorithm that computes one.
   The proof extends their comparison of groupwise gains to the case in which the lower bound is active.
   A different penalty may be attached to each group.
@@ -105,34 +105,26 @@ Even when the floor is only a target rather than a hard modeling constraint, spe
 The constraint enforces the cardinality directly, and the grid of candidate penalty levels can be cut accordingly.
 Moreover, as in~\cite{}, we allow for a weighted sparsity penalty, where each group pays a specific price to be nonzero at a solution.
 
-The aim of this paper is to fully characterize the proximal mapping of the resulting regularizer and present an efficient algorithm to compute one of its elements, so that it can be used as a black box inside forward--backward methods~\cite{moreau1962,beckbook}.
+The aim of this paper is to fully characterize the proximal mapping of the resulting regularizer, extending~\cite[Theorem~3.2]{beck2018} from upper bounds on the number of nonzero groups to lower and upper bounds.
+We will also present an efficient algorithm to compute one of its elements so that it can be used as a black box inside forward--backward methods~\cite{moreau1962,beckbook}.
+A nonzero lower bound will require that the origin is not an accumulation point of the admissible nonzero values for each group. 
+This somewhat technical assumption is fully analyzed in Section~\ref{sec:emptyfix}.
+Finally, we also present a numerical example using a proximal gradient method to compute a sector portfolio with a lower bound on the number of sectors held and compare the results with a portfolio computed using a classical Markowitz model with cardinality constraints.
 
-\paragraph{Contributions.}
-The main contribution is a full characterization of the proximal mapping of this regularizer, extending \cite[Theorem~3.2]{beck2018} from an upper bound alone to lower and upper bounds on the number of nonzero groups.
-The lower bound makes the mapping sensitive to whether the origin belongs to the group sets.
-We require that the origin not be an accumulation point of the admissible nonzero values for each group; \cref{sec:emptyfix} shows that the mapping may be empty otherwise, even for closed group admissible sets.
-Under that hypothesis we describe every proximal point and give an algorithm that computes one.
-The penalty may depend on the group.
-\Cref{sec:weights} applies
-the same characterization to the gains after subtracting twice the
-corresponding penalty.
-Equal penalties are the case in which this shift preserves the order of the gains.
-Finally, we present a numerical example using a proximal gradient method to compute a sector portfolio with a lower bound on the number of sectors held and compare the results with a portfolio computed using a classical Markowitz model with cardinality constraints.
-
-\section{Problem formulation}
+\subsection{Formal problem formulation}
 \label{sec:problem}
 
 Fix a partition \(\{G_i\}_{i=1}^m\) of \(\{1,2,\ldots,n\}\) into \(m\) groups of sizes \(n_1,\ldots,n_m\).
 Without loss of generality, we may assume that
 \begin{align*}
-  G_1 & = \left\{1,2, \ldots, n_1\right\}, \\ G_2 & = \left\{n_1+1, n_1+2, \ldots, n_1+n_2\right\}, \ldots, \\ G_m & = \left\{n_{m-1}+1, n_{m-1}+2, \ldots, n\right\}.
+  G_1 & = \left\{1,2, \ldots, n_1\right\}, \\ G_2 &= \left\{n_1+1, n_1+2, \ldots, n_1+n_2\right\}, \ldots, \\ G_m &= \left\{n_1 + \ldots + n_{m-1}+1, n_1 + \ldots + n_{m-1}+2, \ldots, n\right\}.
 \end{align*}
 For \(\x\in\R^n\) and \(T\subset \{1,\ldots,n\}\), write \(\x_T\) for the subvector of \(\x\) indexed by \(T\).
 The map \(g: \R^n \to\{0,1\}^m\)
 indicates nonzero groups, that is,
 $$
   g(\x)_i\coloneqq \begin{cases}1, & \x_{G_i} \neq \vz, \\
-             0, & \text{otherwise.}\end{cases}
+               0, & \text{otherwise.}\end{cases}
 $$
 Whenever \(g(\x)_i=1\), the group \(G_i\) is called \emph{active} for \(\x\).
 Otherwise, it is \emph{inactive}.
@@ -152,12 +144,7 @@ where \(\lambda \geq 0\) is a penalty parameter, \(f: \R^n \to \R\) is
 continuously differentiable and bounded from below, and
 \begin{equation}
   \label{B}
-  B \coloneqq \prod_{i=1}^m\left(D_i \cup\{\vz\}\right) =
-  \left(D_1 \cup\{\vz\}\right) \times\left(D_2 \cup\{\vz\}\right)
-  \times \cdots \times\left(D_m \cup\{\vz\}\right),
-\end{equation}
-where each \( D_i \subset \R^{n_i} \setminus \{ \vz \} \) is a nonempty
-set of admissible nonzero values for group \( G_i \).
+  B \coloneqq \prod_{i=1}^m\left(D_i \cup\{\vz\}\right) = \left(D_1 \cup\{\vz\}\right) \times\left(D_2 \cup\{\vz\}\right) \times \cdots \times\left(D_m \cup\{\vz\}\right), \end{equation} where each \( D_i \subset \R^{n_i} \setminus \{ \vz \} \) is a nonempty set of admissible nonzero values for group \( G_i \).
 If \( l = 0 \) we assume that each \( D_i \cup \{ \vz \} \) is closed.
 As for \( l > 0 \), we need the stronger assumption that \( D_i \) is closed.
 We defer to \Cref{sec:emptyfix} the discussion on why such specific closedness assumptions are needed.
@@ -188,7 +175,53 @@ The proximal mapping of \(h\)
 was fully characterized in \cite{beck2018} for \(l=0\). \Cref{thm:proxh} below
 extends that characterization to \(0<l\leq s\).
 
-\section{Closedness assumptions and origin exclusion}
+\subsection{Motivating examples}
+\label{sec:examples}
+
+\begin{example}[sector-constrained portfolio]
+  \label{ex:carteira}
+  Following \cite{beck2018}, consider mean--variance allocation with  bounds on the number of sectors that may receive capital,
+  \begin{equation}
+    \label{eq:mv}
+    \begin{aligned}
+       & \min                &  & \gamma \cdot \x^T \mathbf{C} \x-\boldsymbol{\mu}^T \x \\
+       & \operatorname{s.t.} &  & \x \in C_{l,s} \cap B,
+    \end{aligned}
+  \end{equation}
+  where each \(D_i\) is the probability simplex on sector \(i\),
+  \[
+    \Delta_{n_i}
+    =\bigl\{\z\in\R^{n_i}:\z\ge\vz,\ \mathbf{1}^\top\z=1\bigr\},
+  \]
+  so that
+  \(B=\prod_{i=1}^m(\Delta_{n_i}\cup\{\vz\})\).
+  Here \(\boldsymbol{\mu} \in \R^n\) is a vector of expected returns, \(\mathbf{C} \in \R^{n \times n}\) is a covariance matrix, and \(\gamma>0\) trades off risk against return.
+  An active sector has nonnegative weights that sum to one on its own assets and an inactive sector is the origin.
+  An upper bound \(s\) caps how many sectors may be used and a positive lower bound \(l\) enforces a minimal diversification across them, in the same spirit as sparse Markowitz models \cite{brodie2009}.
+\end{example}
+
+\begin{example}[cardinality-constrained sparse regression]
+  \label{ex:sparsereg}
+  An instance of \eqref{P} with singleton groups is
+  \begin{equation}
+    \label{regress2}
+    \min_{\x\in\R^n}\frac{1}{2}\|\A\x-\bv\|^2+\lambda\|\x\|_0+\chi_{C_{l,s}}(\x),
+  \end{equation}
+  where \(\A\in \R^{p \times n}\), \(\bv\in \R^p\).
+  This is a small variation of the classical subset selection of regression variables~\cite{miller1984} where we consider jointly the $\ell_0$ penalty and two-sided cardinality constraints.
+  The problem is NP-hard~\cite{natarajan1995} and is typically tackled using convex approximation, as in LASSO~\cite{tibshirani1996}.
+  Proximal gradient approaches appear in~\cite{blumensath2008,beck2018} and direct mixed-integer optimization formulations can be found in~\cite{bertsimas2016}.
+  A novelty in the model above is the presence of the lower cardinality constraint, which may introduce a priori information into the model, alleviating the need for fine-tuning the penalty parameter $\lambda$.
+  Technically, to make this model fit~\eqref{P0} when \( l > 0 \), it is necessary to exclude an open interval containing \( 0 \) from the possible values for active variables.
+  See the discussion in~\Cref{sec:emptyfix} below.
+
+  %   The formulation was motivated by infrared spectroscopy on the IMBUI Abeamline (SIRIUS/LNLS), where a sparse spectrogram is recovered from measurements.
+  %   If a prior estimate of the number of spectral lines is available --- from previous experiments or from the literature --- it can be encoded as the lower bound \(l\), so that the \(\ell_0\) penalty is not free to discard known structure.
+\end{example}
+
+\section{Preliminary results}
+
+\subsection{Closedness assumptions and origin exclusion}
 \label{sec:emptyfix}
 
 In the definition of $B$, appearing in the description of the feasible set of~\eqref{P0}, we considered different closedness assumptions depending on whether $l = 0$ or $l > 0$.
@@ -240,10 +273,11 @@ Again, this is equivalent to the closedness of the feasible set of~\eqref{P0}, a
     \x_{G_i}^k & \text{ is a fixed point in }
     D_i,\ i = 2, \ldots, l,                   \\ \x_{G_i}^k &= \vz,\ i = l + 1, \ldots, m.
   \end{align*}
-  Note that \( \x^k \) has at least \( l-1 \) and at most \( l \) active groups.
-  Now, if $\x_{G_1} = \vz$, then \( \x \) will have \( l - 1 \) active groups and then will not belong to \( C_{l, s} \).
+  Clearly, \( \x^k \in C_{l, s} \cap B \) converges to a vector \(\x \) that has $\x_{G_1}$ in the first group and the fixed values in the other groups.
+  In particular, \( \x \) has at least \( l-1 \) and at most \( l \) active groups.
+  Now, if $\x_{G_1} = \vz$, then \( \x \) will have \( l - 1 \) active groups and then will not belong to \( C_{l, s} \), a contradiction.
   If \( \x_{G_1} \neq \vz \), then \( \x_{G_1} \not\in D_1 \cup \{ \vz \} \).
-  In both cases, \( \x \not\in C_{l, s} \cap B \), which is a contradiction.
+  In both cases, \( \x \not\in C_{l, s} \cap B \), which is again a contradiction.
   Hence, all the sets \( D_i,\ i = 1, \ldots, m \) are closed.
 
   Now, the converse implication.
@@ -308,56 +342,10 @@ For instance, for minimum weight $t$, we may define \[ D_i^{t} =\Delta_{n_i}\set
 Note that \(D_i^{t}\) is still closed.
 The origin remains again available by switching the whole group off through \(B\).
 
-\section{Motivating examples}
-\label{sec:examples}
-
-\begin{example}[sector-constrained portfolio]
-  \label{ex:carteira}
-  Following \cite{beck2018}, consider mean--variance allocation with  bounds on the number of sectors that may receive capital,
-  \begin{equation}
-    \label{eq:mv}
-    \begin{aligned}
-       & \min                &  & \gamma \cdot \x^T \mathbf{C} \x-\boldsymbol{\mu}^T \x \\
-       & \operatorname{s.t.} &  & \x \in C_{l,s} \cap B,
-    \end{aligned}
-  \end{equation}
-  where each \(D_i\) is the probability simplex on sector \(i\),
-  \[
-    \Delta_{n_i}
-    =\bigl\{\z\in\R^{n_i}:\z\ge\vz,\ \mathbf{1}^\top\z=1\bigr\},
-  \]
-  so that
-  \(B=\prod_{i=1}^m(\Delta_{n_i}\cup\{\vz\})\).
-  Here \(\boldsymbol{\mu} \in \R^n\) is a vector of expected returns, \(\mathbf{C} \in \R^{n \times n}\) is a covariance matrix, and \(\gamma>0\) trades off risk against return.
-  An active sector has nonnegative weights that sum to one on its own assets and an inactive sector is the origin.
-  An upper bound \(s\) caps how many sectors may be used and a positive lower bound \(l\) enforces a minimal diversification across them, in the same spirit as sparse Markowitz models \cite{brodie2009}.
-\end{example}
-
-\begin{example}[cardinality-constrained sparse regression]
-  \label{ex:sparsereg}
-  An instance of \eqref{P} with singleton groups is
-  \begin{equation}
-    \label{regress2}
-    \min_{\x\in\R^n}\frac{1}{2}\|\A\x-\bv\|^2+\lambda\|\x\|_0+\chi_{C_{l,s}}(\x),
-  \end{equation}
-  where \(\A\in \R^{p \times n}\), \(\bv\in \R^p\).
-  This is a small variation of the classical subset of regression variables~\cite{miller1984} where we consider jointly the $\ell_0$ penalty and two-sided cardinality constraints.
-  The problem is NP-hard~\cite{natarajan1995} and is typically tackled using convex approximation, as in LASSO~\cite{tibshirani1996}.
-  Proximal gradient approaches appear in~\cite{blumensath2008,beck2018} and direct mixed-integer optimization formulations can be found in~\cite{bertsimas2016}.
-  A novelty in the model above is the presence of the lower cardinality constraint, which may introduce a priori information into the model, alleviating the need for fine-tuning the penalty parameter $\lambda$.
-  Technically, to make this model fit~\eqref{P0} when \( l > 0 \), it is necessary to exclude an open interval containing \( 0 \) from  the possible values for active variables.
-  See the discussion in~\Cref{sec:emptyfix}.
-
-  %   The formulation was motivated by infrared spectroscopy on the IMBUI Abeamline (SIRIUS/LNLS), where a sparse spectrogram is recovered from measurements.
-  %   If a prior estimate of the number of spectral lines is available --- from previous experiments or from the literature --- it can be encoded as the lower bound \(l\), so that the \(\ell_0\) penalty is not free to discard known structure.
-\end{example}
-
-\section{Notation}
+\subsection{Some more notation}
 \label{sec:notation}
 
-
-
-We first present a few auxiliary objects.
+We first define a few auxiliary objects and notation, following closely~\cite{beck2018}.
 Given \(\V \in \R^m\) and \(i=1,2,\ldots,m\), \(\V_{[i]}\) denotes the \(i\)-th largest entry of \(\V\), so that \(\V_{[1]}\geq \V_{[2]}\geq\hdots\geq\V_{[m]}\).
 The family
 \begin{equation}\label{defS}
@@ -403,12 +391,11 @@ The following identity is \cite[Lemma~3.1]{beck2018}.
   \(\z, \y \in \R^n\) satisfying
   $$
     \z_{G_i} \in\left\{\begin{array} { l l }
-      { P_{ D_{ i } } ( \x_{ G_{ i } } ) , } & { i \in T  }    \\
-      { \{ \mathbf { 0 } \} , }              & { i \notin T  }
+      { P_{ D_{ i } } ( \x_{ G_{ i } } ) , }                          & { i \in T  }    \\
+      { \{ \mathbf { 0 } \} , } & { i \notin T  }
     \end{array}, \quad \y _ { G _ { i } } \in \left\{\begin{array}{ll}
-      P_{D_i}\left(\x_{G_i}\right), & i \in S    \\
-      \{\vz\},                      & i \notin S
-    \end{array}\right.\right.,
+      P_{D_i}\left(\x_{G_i}\right), & i \in S \\ \{\vz\}, & i \notin S\end{array}\right.
+    \right.,
   $$
   one has
   $$
@@ -418,6 +405,9 @@ The following identity is \cite[Lemma~3.1]{beck2018}.
 
 \section{Characterization of the proximal mapping}
 \label{sec:prox}
+
+\subsection{The single penalty case}
+\label{sec:singlepen}
 
 We now characterize \(\prox_{h}\) for variable \(l\).
 The argument follows \cite[Theorem~3.2]{beck2018} closely: the same comparison of gains is used, and the first half of the proof, corresponding to \(\omega(\x)_{[l]}> 2\lambda\), is conceptually identical to the \(l=0\) case, up to a few details.
@@ -705,7 +695,7 @@ The argument follows \cite[Theorem~3.2]{beck2018} closely: the same comparison o
   As already discussed, \(\y\) also satisfies (a), which completes the proof.
 \end{proof}
 
-\section{Closed form and a computational scheme}
+\subsection{Closed form and a computational scheme}
 \label{sec:closed}
 
 The previous result yields an explicit description of \(\prox_h\).
@@ -717,10 +707,10 @@ where
 $$
   \mathcal{T}(\x)=
   \begin{cases}\left\{T\mid I_{[s]}^>({\x}) \subsetneq T \subset I_{[s]}^\geq({\x}),\ |T|=s\right\},          & \ \omega(\x)_{[l]}>2 \lambda,\ \omega(\x)_{[s]}>2 \lambda \\
-             \left\{T\mid I_{[s]}^>({\x}) \subset T \subset I_{[s]}^\geq({\x}),\ |T| \leq s\right\},        & \ \omega(\x)_{[l]}>2 \lambda,\ \omega(\x)_{[s]}=2 \lambda \\
-             \left\{T\mid I_{2\lambda}^>({\x}) \subset T \subset I_{2\lambda}^\geq({\x}),\ |T| < s\right\}, & \ \omega(\x)_{[l]}>2 \lambda,\ \omega(\x)_{[s]}<2 \lambda
-             \\\left\{T\mid I_{[l]}^>({\x}) \subsetneq T \subset I_{[l]}^\geq({\x}),\ l\leq|T| \leq s\right\}, &\ \omega(\x)_{[l]}=2 \lambda  \\
-             \left\{T\mid I_{[l]}^>({\x}) \subsetneq T \subset I_{[l]}^\geq({\x}),\ |T|=l\right\},          & \ \omega(\x)_{[l]}<2 \lambda
+               \left\{T\mid I_{[s]}^>({\x}) \subset T \subset I_{[s]}^\geq({\x}),\ |T| \leq s\right\},        & \ \omega(\x)_{[l]}>2 \lambda,\ \omega(\x)_{[s]}=2 \lambda \\
+               \left\{T\mid I_{2\lambda}^>({\x}) \subset T \subset I_{2\lambda}^\geq({\x}),\ |T| < s\right\}, & \ \omega(\x)_{[l]}>2 \lambda,\ \omega(\x)_{[s]}<2 \lambda
+               \\\left\{T\mid I_{[l]}^>({\x}) \subsetneq T \subset I_{[l]}^\geq({\x}),\ l\leq|T| \leq s\right\}, &\ \omega(\x)_{[l]}=2 \lambda  \\
+               \left\{T\mid I_{[l]}^>({\x}) \subsetneq T \subset I_{[l]}^\geq({\x}),\ |T|=l\right\},          & \ \omega(\x)_{[l]}<2 \lambda
   \end{cases}.
 $$
 This description suggests the following procedure for computing one element of
@@ -760,7 +750,7 @@ It selects \(\mathcal{S}_{s}(\omega(\x))\) or \(\mathcal{S}_l(\omega(\x))\) and 
   When evaluating \(\omega(\x)\) in \eqref{omega}, the projection onto each \(D_i\) computed for \(d_{D_i}\) should be stored and reused in \(P_{\mathcal{B}(T)}\).
 \end{remark}
 
-\section{Group-dependent penalties}
+\subsection{Group-dependent penalties}
 \label{sec:weights}
 
 The regularizer \eqref{h} charges every active group the same penalty.
@@ -843,9 +833,8 @@ It changes in the vector it sorts and the threshold it reads: the order statisti
     \Else
     \State use \(S\) to compute \(T\in \mathcal{S}_l(\rho(\x))\)
     \EndIf
-    \State \(\U\gets \mathbf{U}_{\mathcal{A}(T)} P_{\mathcal{B}(T)}\left(\x_{\mathcal{A}(T)}\right)\)
-  \end{algorithmic}
-\end{algorithm}
+    \State \(\U\gets \mathbf{U}_{\mathcal{A}(T)}
+    P_{\mathcal{B}(T)}\left(\x_{\mathcal{A}(T)}\right)\) \end{algorithmic} \end{algorithm}
 
 When \(\lambda_i=\lambda\) for every \(i\), one has \(\mathcal{S}_{k}(\rho(\x))=\mathcal{S}_{k}(\omega(\x))\) and \(\{\,i:\rho_i(\x)>0\,\}=\{\,i:\omega(\x)_i>2\lambda\,\}\), so \Cref{alg:proxhlam} is analogous to \Cref{alg:proxh}.
 
@@ -891,7 +880,7 @@ Writing \(\U\) is a further \(O(n)\) update where each coordinate is set, an ina
 The projection of \(\x_{G_i}\) onto \(D_i\) is computed once while forming \(\rho(\x)\) and is not counted above.
 Its cost depends on the sets \(D_i\) and is left out of the bound.
 
-\section{A sector portfolio computation}
+\section{Numerical example: a sector portfolio computation}
 \label{sec:numerics}
 
 This section applies \cref{alg:proxh} to the sector portfolio of \cref{ex:carteira} and, on the same returns, to a long-only Markowitz model with a cap on the number of names.
