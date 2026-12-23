@@ -363,18 +363,20 @@ The origin remains again available by switching the whole group off through \(B\
 
 We first define a few auxiliary objects and notation, following closely~\cite{beck2018}.
 Given \(\V \in \R^m\) and \(i = 1, 2, \ldots, m\), \(\V_{[i]}\) denotes the \(i\)-th largest entry of \(\V\), so that \(\V_{[1]} \geq \V_{[2]} \geq \hdots \geq \V_{[m]}\).
+We also define the extreme case \(\V_{[0]} = \infty\).
 The family
 \begin{equation}\label{defS}
-  \mathcal{S}_i(\V) \coloneqq \{S \cup T \mid S \coloneqq \{j \mid \V_j > \V_{[i]}\},\ T \subset \{j \mid \V_j = \V_{[i]}\},\ | S \cup T | = i\}\quad \forall i = 1, 2, \ldots, m
+  \mathcal{S}_i(\V) \coloneqq \{S \cup T \mid S \coloneqq \{j \mid \V_j > \V_{[i]}\},\ T \subset \{j \mid \V_j = \V_{[i]}\},\ | S \cup T | = i\}\quad \forall i = 0, 1, \ldots, m
 \end{equation}
 collects every index set of cardinality \(i\) associated with the largest
 entries of \(\V\).
+The extreme case is \(\mathcal{S}_0(\V) = \{\emptyset\}\).
 The set \(\mathcal{S}_i(\V)\) need not be a singleton, since \(\V\) may have ties.
 For instance, if \(\V = (0\ 0\ 1)^T\), then \(\mathcal{S}_2(\V) = \{\{1, 3\}, \{2, 3\}\}\), where \(S = \{j \mid \V_j > \V_{[2]}\} = \{3\}\) and the admissible subsets of \(\{j \mid \V_j = \V_{[2]}\}\) are \(T = \{1\}\) and \(T = \{2\}\).
 
 Given \(\x \in \R^n\), the orthogonal projection onto a set \(C \subset \R^n\) is
 \[
-  P_C(\x) \coloneqq \prox_{\chi_C}(\x) = \argmin_{\y\in C}\|\y - \x\|_2,
+  P_C(\x) \coloneqq \argmin_{\y\in C}\|\y - \x\|_2 = \prox_{\chi_C}(\x),
 \]
 and the distance to \(D_i\) is
 \[
@@ -403,10 +405,11 @@ Level sets of the gain are written
 \[
   I_{a}^{\stackrel{?}{=}}(\x) \coloneqq \left\{i \in \{1, 2, \ldots, m\} \mid \omega(\x)_i\stackrel{?}{=}a\right\},
 \]
-where \(\stackrel{?}{=}\) stands for an arbitrary relation, and \(a \in \R\) may
-also be written as \([i]\) to mean \(\omega(\x)_{[i]}\).
+where \(\stackrel{?}{=}\) stands for an arbitrary relation, and \(a \in \R\). 
+We may also use the shorthand notation \(I_{[i]}^{\stackrel{?}{=}}(\x)\) whenever \(a = \omega(\x)_{[i]}\), for some \(i\). 
 
-For an index set \(T \subset \{1, 2, \ldots, n\}\), the matrix \(\mathbf{U}_T\) consists of the columns of \(\mathbf{I}_n\) indexed by \(T\), and we write
+
+For an index set \(T\), the matrix \(\mathbf{U}_T\) consists of the columns of \(\mathbf{I}_n\) indexed by \(T\). Moreover, we write
 \[
   \mathcal{A}(T) \coloneqq \bigcup_{i\in T} G_i
 \]
@@ -415,8 +418,7 @@ and
   \mathcal{B}(T) \coloneqq \prod_{i\in T}D_i.
 \]
 
-The following identity is \cite[Lemma~3.1]{beck2018}.
-
+Finally, the result below is basically~\cite[Lemma~3.1]{beck2018}, as its proof does not depend on \(D_i\) being closed.  
 \begin{lemma}\label{lem:toomega}
   Let \(\x \in \R^n\) and \(T, S \subset \{1, 2, \ldots, m\}\).
   Then, for all
